@@ -28,23 +28,8 @@ let currentTimelineMonths = null;
 let timelineBounds = null;
 let droppedArtifactCount = 0;
 
-function debugLog(runId, hypothesisId, location, message, data = {}) {
-    fetch("http://127.0.0.1:7721/ingest/71eff59d-e7e2-4bf2-88c9-04138c37b119", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "X-Debug-Session-Id": "b9b8b1"
-        },
-        body: JSON.stringify({
-            sessionId: "b9b8b1",
-            runId,
-            hypothesisId,
-            location,
-            message,
-            data,
-            timestamp: Date.now()
-        })
-    }).catch(() => {});
+function debugLog(_runId, _hypothesisId, _location, _message, _data = {}) {
+    // Debug logging disabled — enable locally if needed.
 }
 
 function convertAmount(amount, fromCurrency, toCurrency) {

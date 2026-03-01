@@ -47,7 +47,7 @@ ALLOWED_CATEGORIES = {
     "Transport",
     "Other",
 }
-DEBUG_LOG_PATH = Path("/Users/scm/Library/CloudStorage/GoogleDrive-carvalhomartins.sebastiao@gmail.com/My Drive/_Nuvinoo/1. Management/1. General/2. Expenses/.cursor/debug-b9b8b1.log")
+DEBUG_LOG_PATH = Path("logs/debug.log")
 
 
 def ensure_dir(path: Path) -> None:
@@ -77,7 +77,6 @@ def write_js_data(path: Path, global_name: str, value) -> None:
 
 def debug_log(run_id: str, hypothesis_id: str, location: str, message: str, data: Dict) -> None:
     payload = {
-        "sessionId": "b9b8b1",
         "runId": run_id,
         "hypothesisId": hypothesis_id,
         "location": location,
