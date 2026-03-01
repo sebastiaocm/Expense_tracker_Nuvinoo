@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuvinoo Expense Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nuvinoo Expense Tracker</h1>
+            <p class="subtitle">Startup expenses overview in USD with recurring and one-time costs</p>
+            <div class="currency-toggle" id="currencyToggle">
+                <button class="currency-btn active" type="button" data-mode="usd">USD View</button>
+                <button class="currency-btn" type="button" data-mode="original">Original Currency View</button>
+            </div>
+            <div class="sync-controls">
+                <button id="refreshTrackerBtn" class="primary-btn" type="button">Refresh</button>
+                <p id="syncStatus" class="sync-status" data-tone="info">
+                    Ready. Run ./scripts/refresh-expenses.sh in Cursor, then click Refresh.
+                </p>
+            </div>
+        </header>
+
+        <div class="card add-expense-card">
+            <h2>Add Expense</h2>
+            <form id="addExpenseForm" class="add-expense-form">
+                <input type="text" id="expenseNameInput" placeholder="Expense name" required>
+                <input type="text" id="vendorInput" placeholder="Vendor" required>
+                <input type="number" id="amountInput" placeholder="Amount" min="0" step="0.01" required>
+                <select id="currencyInput" required>
+                    <option value="USD">USD</option>
+                    <option value="CHF">CHF</option>
+                    <option value="EUR">EUR</option>
+                </select>
+                <select id="typeInput" required>
+                    <option value="one-time">One-Time</option>
+                    <option value="recurring">Recurring</option>
+                </select>
+                <select id="periodInput">
+                    <option value="monthly">Monthly</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+                <select id="categoryInput" required>
+                    <option value="AI/Software">AI/Software</option>
+                    <option value="Cloud Storage">Cloud Storage</option>
+                    <option value="Infrastructure/Dev/Backend">Infrastructure/Dev/Backend</option>
+                    <option value="Marketing/Sales">Marketing/Sales</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="dateInput" required>
+                <button type="submit" class="primary-btn">Add Expense</button>
+            </form>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>Total Spent (Period)</h2>
+                <div class="value" id="totalExpenses">$0.00</div>
+                <div class="subvalue">Actual invoices in selected timeline</div>
+            </div>
+            <div class="card">
+                <h2>Recurring Run-Rate</h2>
+                <div class="value" id="recurringTotal">$0.00</div>
+                <div class="subvalue" id="recurringCount">0 recurring services</div>
+            </div>
+            <div class="card">
+                <h2>One-Time Spend (Period)</h2>
+                <div class="value" id="oneTimeTotal">$0.00</div>
+                <div class="subvalue" id="oneTimeCount">0 one-time invoices</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Expenses</button>
+            <button class="filter-btn" data-filter="recurring">Recurring Only</button>
+            <button class="filter-btn" data-filter="one-time">One-Time Only</button>
+        </div>
+
+        <div class="timeline-filter card">
+            <div class="timeline-header">
+                <h2>Analysis Timeline</h2>
+                <span class="timeline-value" id="timelineMonthsLabel">All available months</span>
+            </div>
+            <input type="range" id="timelineSlider" min="1" max="1" value="1" step="1" disabled>
+            <div class="timeline-range-label" id="timelineRangeLabel">No expense dates available yet.</div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title" id="chartTitle">Expenses by Category</div>
+            <div class="bar-chart" id="categoryChart"></div>
+        </div>
+
+        <div class="expenses-section">
+            <div class="section-header">
+                <h3>Recurring Services</h3>
+                <span class="section-total" id="recurringSectionTotal">$0.00/mo</span>
+            </div>
+            <div class="expense-list" id="recurringList"></div>
+        </div>
+
+        <div class="expenses-section">
+            <div class="section-header">
+                <h3>One-Time Expenses</h3>
+                <span class="section-total" id="oneTimeSectionTotal">$0.00</span>
+            </div>
+            <div class="expense-list" id="oneTimeList"></div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>

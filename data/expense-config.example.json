@@ -1,0 +1,11 @@
+{
+  "ollamaBaseUrl": "http://127.0.0.1:11434",
+  "ollamaModel": "llama3.1",
+  "ollamaTimeoutMs": 120000,
+  "minParseConfidence": 0.35,
+  "defaultCurrency": "USD",
+  "vendorMappings": [],
+  "keywordCategoryMappings": [],
+  "recurringHints": ["monthly", "yearly", "subscription", "renewal", "plan", "recurring"],
+  "yearlyHints": ["annual", "yearly", "12 months"]
+}

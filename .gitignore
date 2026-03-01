@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Cursor/editor local artifacts
+.cursor/
+
+# Python local cache/env
+.pycache/
+__pycache__/
+*.pyc
+.venv/
+
+# Local logs and runtime artifacts
+logs/
+
+# Private source documents (personal receipts/emails)
+_Expense-inbox/
+expense-inbox/
+*.eml
+
+# Private/generated app data (contains real expenses and source file references)
+data/expenses.json
+data/expenses-data.js
+data/sync-state.json
+data/sync-state-data.js
+
+# Private local parsing/mapping rules
+data/expense-config.json
